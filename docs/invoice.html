@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make an invoice or receipt</title>
+  <link rel="stylesheet" href="https://p.trellocdn.com/power-up.min.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <script src="https://p.trellocdn.com/power-up.min.js"></script>
+</head>
+<body class="modal">
+  <div class="tabs" role="group" aria-label="Document type">
+    <button type="button" id="tab-invoice" aria-pressed="true">Invoice</button>
+    <button type="button" id="tab-receipt" aria-pressed="false">Receipt</button>
+  </div>
+  <p id="source" class="source"></p>
+  <p id="warning" class="notice"></p>
+
+  <div class="layout">
+    <div class="main">
+      <div class="row">
+        <div class="field">
+          <label for="buyer-name" id="buyer-label">Bill to</label>
+          <input id="buyer-name" autocomplete="off" placeholder="Client name">
+        </div>
+        <div class="field invoice-only">
+          <label for="buyer-email">Client email</label>
+          <input id="buyer-email" type="email" autocomplete="off" placeholder="name@example.com">
+        </div>
+      </div>
+
+      <h2>Items</h2>
+      <table class="lines">
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th class="qty num">Qty</th>
+            <th class="price num">Price</th>
+            <th class="amount num">Amount</th>
+            <th class="remove"><span class="hidden">Remove</span></th>
+          </tr>
+        </thead>
+        <tbody id="lines"></tbody>
+      </table>
+      <button type="button" id="add-line" class="link">+ Add a line</button>
+
+      <div class="row" style="margin-top: 14px">
+        <div class="field">
+          <label for="number">Number</label>
+          <input id="number" autocomplete="off" placeholder="INV-1001">
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" type="date">
+        </div>
+        <div class="field invoice-only">
+          <label for="due">Due date</label>
+          <input id="due" type="date">
+        </div>
+        <div class="field receipt-only">
+          <label for="payment">Paid with</label>
+          <input id="payment" autocomplete="off" placeholder="Card">
+        </div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="field">
+        <label for="currency">Currency</label>
+        <select id="currency"></select>
+      </div>
+      <div class="field">
+        <label for="zip">US sales tax by ZIP code</label>
+        <div class="row">
+          <input id="zip" inputmode="numeric" autocomplete="off" placeholder="98101" maxlength="10">
+          <button type="button" id="zip-go" style="flex: 0 0 auto">Look up</button>
+        </div>
+        <div id="tax-result" class="tax-result"></div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="tax-rate">Tax rate (%)</label>
+          <input id="tax-rate" inputmode="decimal" autocomplete="off" placeholder="0">
+        </div>
+        <div class="field receipt-only">
+          <label for="tip">Tip</label>
+          <input id="tip" inputmode="decimal" autocomplete="off" placeholder="0.00">
+        </div>
+      </div>
+
+      <div class="totals" aria-live="polite">
+        <div><span>Subtotal</span><span id="t-subtotal">-</span></div>
+        <div><span id="t-tax-label">Tax</span><span id="t-tax">-</span></div>
+        <div id="t-tip-row" class="hidden"><span>Tip</span><span id="t-tip">-</span></div>
+        <div class="grand"><span>Total</span><span id="t-total">-</span></div>
+        <span class="status" id="t-status"></span>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="create" class="primary hidden">Create PDF and attach to card</button>
+        <button type="button" id="open" class="primary">Open the invoice generator</button>
+        <label class="check hidden" id="file-option"><input type="checkbox" id="save-file" checked> Save the PDF file on the card</label>
+        <label class="check"><input type="checkbox" id="show-badge" checked> Show the total on the card</label>
+        <p id="status" class="notice" role="status"></p>
+        <p class="hint" id="free-hint">The invoice generator opens in a new tab, and your lines are copied so you can paste them. It is free with no sign-in.</p>
+        <p class="hint hidden" id="connect-hint"><button type="button" class="link" id="connect">Connect your ReceiptEdit account</button> to make the PDF here and attach it to this card (free account, 300 documents a month).</p>
+        <p class="hint hidden" id="connected-hint"></p>
+      </div>
+    </aside>
+  </div>
+
+  <p class="credit">Totals and sales tax rates by ReceiptEdit. <a href="./privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="./support.html" target="_blank" rel="noopener">Help</a></p>
+
+  <script type="module" src="./js/invoice.js"></script>
+</body>
+</html>

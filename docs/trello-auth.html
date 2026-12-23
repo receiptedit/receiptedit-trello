@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <title>ReceiptEdit for Trello</title>
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body class="page">
+  <main><div class="card"><p>Finishing. This window closes by itself.</p></div></main>
+  <script>
+    // Return page for Trello's own authorization (only used when the Power-Up has a Trello API key).
+    // Same hand-off as the Trello client library: postMessage to the Power-Up, then localStorage.
+    (function () {
+      var match = window.location.hash.match(/token=([^&]*)?/);
+      if (!match) return;
+      var token = match[1] || "";
+      history.replaceState(null, "", window.location.pathname);
+      try { localStorage.setItem("trello_token", token); } catch (e) { /* storage blocked */ }
+      try { if (window.opener) window.opener.postMessage(token, window.location.origin); } catch (e) { /* no opener */ }
+      setTimeout(function () { window.close(); }, 500);
+    })();
+  </script>
+</body>
+</html>

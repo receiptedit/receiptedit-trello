@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help: ReceiptEdit for Trello</title>
+  <link rel="icon" href="./img/icon-64.png">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body class="page">
+  <main>
+    <header><img src="./img/icon-64.png" alt=""><strong>ReceiptEdit for Trello</strong></header>
+    <h1>Help</h1>
+    <p>Questions, problems or ideas: email <a href="mailto:hello@receiptedit.com">hello@receiptedit.com</a>.</p>
+
+    <h2>Turn it on</h2>
+    <ol>
+      <li>Open a board and click <strong>Power-Ups</strong> in the board menu.</li>
+      <li>Search for <strong>ReceiptEdit</strong> and click <strong>Add</strong>.</li>
+      <li>Optional: open the Power-Up settings (board menu, Power-Ups, ReceiptEdit, Settings) and set your business name, currency, ZIP code and layouts for this board.</li>
+    </ol>
+
+    <h2>Make an invoice or receipt from a card</h2>
+    <ol>
+      <li>Open a card. In the Power-Ups section, click <strong>Make invoice</strong> or <strong>Make receipt</strong>.</li>
+      <li>Check the form. It is filled in from the card. Change anything you like.</li>
+      <li>Type a US ZIP code and click <strong>Look up</strong> to add the local sales tax, or type a tax rate yourself.</li>
+      <li>Without an account: click <strong>Open the invoice generator</strong> (or <strong>Open the receipt maker</strong>). It opens on receiptedit.com in a new tab, free and with no sign-in, and your lines are copied so you can paste them.</li>
+      <li>With a connected account: click <strong>Create PDF and attach to card</strong>. The PDF is attached to the card and saved in your ReceiptEdit account. The attached download link works for 24 hours; download the PDF again any time from ReceiptEdit, Account, Connected apps.</li>
+    </ol>
+
+    <h2>How the card is read</h2>
+    <p>Write one item per line in the card description. Lines that do not look like an item with a price are left alone.</p>
+    <pre class="card">2 x Logo design @ 150
+Website hosting x12 @ $15
+Brand workshop | 1 | 900
+Rush fee: $75
+
+Client: Contoso Ltd
+Email: accounts@contoso.example
+ZIP: 98101
+Due: 2027-01-15</pre>
+    <p>Custom fields work too. The field name decides what it is used for: <strong>Client</strong> or <strong>Customer</strong>, <strong>Email</strong>, <strong>Address</strong>, <strong>ZIP</strong>, <strong>Qty</strong> or <strong>Hours</strong>, <strong>Price</strong>, <strong>Rate</strong> or <strong>Amount</strong>, <strong>Currency</strong>, <strong>Tax</strong>, <strong>Invoice number</strong> and <strong>Due date</strong>. With no priced lines in the description, the card name becomes the item, with the price and quantity from the custom fields. The card's due date becomes the invoice due date.</p>
+
+    <h2>Connect your ReceiptEdit account (optional)</h2>
+    <p>Open the Power-Up settings and click <strong>Connect ReceiptEdit account</strong>. A ReceiptEdit window opens: sign in or create a free account and click Allow. Free accounts can make 300 documents a month. The connection is saved only in the browser you use, so connect once per browser. To end it, click <strong>Disconnect</strong> in the settings, or remove the app in ReceiptEdit, Account, Connected apps.</p>
+    <p>If the window says you are signed in but Trello still shows Not connected, close the window and click Connect once more. This can happen the first time you sign in with Google.</p>
+
+    <h2>Sales tax lookup</h2>
+    <p>The <strong>Sales tax lookup</strong> button on the board shows the combined state and local sales tax rate for a US ZIP code, from official state rate files. It is the general rate for most goods. Food, lodging and some services can have other rates; for a tax filing, check the state's own lookup for the exact address.</p>
+
+    <h2>The total on the card</h2>
+    <p>When you make a document (or open the ReceiptEdit tools with <strong>Show the total on the card</strong> ticked), the card front shows the total. A total marked draft means the document was finished on receiptedit.com. Untick the box to leave the card as it is.</p>
+
+    <footer><a href="./index.html">About</a> · <a href="./privacy.html">Privacy</a> · <a href="mailto:hello@receiptedit.com">hello@receiptedit.com</a></footer>
+  </main>
+</body>
+</html>

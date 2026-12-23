@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReceiptEdit settings</title>
+  <link rel="stylesheet" href="https://p.trellocdn.com/power-up.min.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <script src="https://p.trellocdn.com/power-up.min.js"></script>
+</head>
+<body class="popup">
+  <div id="content">
+    <h2 style="margin-top: 0">Your ReceiptEdit account</h2>
+    <p id="account-status" class="hint">Checking...</p>
+    <div id="account-actions" class="actions">
+      <button type="button" id="connect" class="primary full">Connect ReceiptEdit account</button>
+      <button type="button" id="disconnect" class="full hidden">Disconnect</button>
+    </div>
+    <p class="hint" style="margin-top: 8px">Optional. Without an account the Power-Up still works out totals and sales tax and opens the free ReceiptEdit tools. With one, it makes the PDF and attaches it to the card. Saved only in this browser.</p>
+    <details id="key-box">
+      <summary class="hint">Use an API key instead</summary>
+      <div class="field" style="margin-top: 6px">
+        <label for="api-key">ReceiptEdit API key</label>
+        <input id="api-key" type="password" autocomplete="off" placeholder="re_live_...">
+      </div>
+      <button type="button" id="save-key" class="full">Save key</button>
+    </details>
+
+    <h2>This board</h2>
+    <p class="hint">Shared with everyone on the board. Leave the business name empty to use the details saved in your ReceiptEdit account.</p>
+    <div class="field"><label for="seller-name">Business name</label><input id="seller-name" maxlength="100" placeholder="Northwind Studio"></div>
+    <div class="field"><label for="seller-address">Business address</label><textarea id="seller-address" rows="2" maxlength="300" placeholder="100 Main St&#10;Seattle, WA 98101"></textarea></div>
+    <div class="field"><label for="seller-email">Business email</label><input id="seller-email" type="email" maxlength="254" placeholder="billing@example.com"></div>
+    <div class="row">
+      <div class="field"><label for="currency">Currency</label><select id="currency"></select></div>
+      <div class="field"><label for="zip">Your ZIP code</label><input id="zip" inputmode="numeric" maxlength="10" placeholder="98101"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="invoice-layout">Invoice layout</label><select id="invoice-layout"><option value="classic">Classic</option><option value="modern">Modern</option></select></div>
+      <div class="field"><label for="receipt-layout">Receipt layout</label><select id="receipt-layout"><option value="thermal">Thermal</option><option value="simple">Simple</option></select></div>
+    </div>
+    <button type="button" id="save" class="primary full">Save board settings</button>
+    <p id="status" class="notice" role="status" style="margin-top: 8px"></p>
+    <p class="credit"><a href="./support.html" target="_blank" rel="noopener">Help</a> · <a href="./privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+  </div>
+  <script type="module" src="./js/settings.js"></script>
+</body>
+</html>

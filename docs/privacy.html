@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy: ReceiptEdit for Trello</title>
+  <link rel="icon" href="./img/icon-64.png">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body class="page">
+  <main>
+    <header><img src="./img/icon-64.png" alt=""><strong>ReceiptEdit for Trello</strong></header>
+    <h1>Privacy</h1>
+    <p>Last updated December 23, 2026. This page covers the ReceiptEdit Power-Up for Trello. The <a href="https://receiptedit.com/privacy-policy">ReceiptEdit privacy policy</a> covers receiptedit.com and the ReceiptEdit API.</p>
+
+    <h2>What the Power-Up reads</h2>
+    <p>Only when you click <strong>Make invoice</strong> or <strong>Make receipt</strong>, it reads that card's name, description, due date and custom fields to fill in the form. It reads nothing else from your boards and never changes card names, descriptions or comments.</p>
+
+    <h2>What is sent to ReceiptEdit</h2>
+    <ul>
+      <li>To work out totals: the line items, amounts, currency and tax rate in the form.</li>
+      <li>To look up sales tax: the ZIP code you type or the one on the card.</li>
+      <li>When you make a PDF with a connected account or API key: the whole form, including the client name, email and address if you filled them in. ReceiptEdit makes the PDF and, for a connected account, saves it in your ReceiptEdit document history.</li>
+    </ul>
+    <p>These requests go straight from your browser to receiptedit.com. There is no other server in between.</p>
+
+    <h2>What is stored, and where</h2>
+    <ul>
+      <li><strong>In Trello, shared with the board:</strong> the board settings you save (business name, address and email, currency, ZIP code, layouts) and, per card, the last total (type, amount, currency, number and date) for the card badge.</li>
+      <li><strong>In Trello, as an attachment:</strong> the PDF link or PDF file you choose to attach.</li>
+      <li><strong>In your browser only:</strong> your ReceiptEdit connection (or API key), encrypted with Trello's secret storage. It is never sent to Trello. Sales tax answers are kept for 24 hours to avoid repeat lookups.</li>
+      <li><strong>Optional Trello permission:</strong> if you allow the Power-Up to save PDF files on cards, Trello keeps that permission token in your private Power-Up data. It is used only to upload the PDF you asked for.</li>
+    </ul>
+
+    <h2>What we do not do</h2>
+    <p>No ads, no tracking, no analytics and no cookies in the Power-Up. We do not sell or share your data. The Power-Up files are hosted on GitHub Pages, which may log visits as described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+
+    <h2>Removing your data</h2>
+    <ul>
+      <li>Disconnect: Power-Up settings, <strong>Disconnect</strong>. This ends the connection at ReceiptEdit and removes it from your browser. You can also remove the app in ReceiptEdit, Account, Connected apps.</li>
+      <li>Board data: remove the Power-Up from the board, or untick the card badge option.</li>
+      <li>Your ReceiptEdit account and documents: delete them in your ReceiptEdit account, or email us.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:hello@receiptedit.com">hello@receiptedit.com</a></p>
+    <footer><a href="./index.html">About</a> · <a href="./support.html">Help</a></footer>
+  </main>
+</body>
+</html>

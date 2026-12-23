@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>US sales tax by ZIP code</title>
+  <link rel="stylesheet" href="https://p.trellocdn.com/power-up.min.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <script src="https://p.trellocdn.com/power-up.min.js"></script>
+</head>
+<body class="popup">
+  <div id="content">
+    <form id="form" class="field" autocomplete="off">
+      <label for="zip">ZIP code</label>
+      <div class="row">
+        <input id="zip" inputmode="numeric" maxlength="10" placeholder="98101" autofocus>
+        <button type="submit" class="primary" style="flex: 0 0 auto">Look up</button>
+      </div>
+    </form>
+    <div id="result" class="hidden">
+      <div class="totals">
+        <div class="grand" style="border: 0; margin: 0; padding: 0"><span id="place"></span><span id="rate"></span></div>
+        <div><span>State</span><span id="state-rate"></span></div>
+        <div><span>Local</span><span id="local-rate"></span></div>
+      </div>
+      <p id="note" class="hint" style="margin-top: 8px"></p>
+      <div class="field">
+        <label for="amount">Add tax to an amount</label>
+        <input id="amount" inputmode="decimal" placeholder="100.00">
+      </div>
+      <p id="calc" class="tax-result"></p>
+    </div>
+    <p id="status" class="notice"></p>
+    <p class="credit">Data by <a href="https://receiptedit.com/sales-tax" target="_blank" rel="noopener">ReceiptEdit</a>, from official state rate files. General rate for most goods; check the state's own lookup for a filing.</p>
+  </div>
+  <script type="module" src="./js/sales-tax.js"></script>
+</body>
+</html>

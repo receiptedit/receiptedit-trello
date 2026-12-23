@@ -1,0 +1,14 @@
+{
+  "name": "receiptedit-trello",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ReceiptEdit Power-Up for Trello: invoices and receipts from cards, with totals and US sales tax by ZIP code.",
+  "license": "MIT",
+  "author": "ReceiptEdit <hello@receiptedit.com> (https://receiptedit.com)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:ui": "node test/ui.cjs",
+    "icons": "node test/render-icons.cjs"
+  }
+}

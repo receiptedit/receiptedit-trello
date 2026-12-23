@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReceiptEdit for Trello</title>
+  <link rel="stylesheet" href="https://p.trellocdn.com/power-up.min.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <script src="https://p.trellocdn.com/power-up.min.js"></script>
+</head>
+<body class="modal">
+  <h1>Invoices and receipts from your cards</h1>
+  <p>ReceiptEdit turns a card into an invoice or a receipt. Here is how it works:</p>
+  <ol>
+    <li><strong>Open a card</strong> and click <strong>Make invoice</strong> or <strong>Make receipt</strong> in the Power-Ups section.</li>
+    <li>The form fills itself in from the card: the card name, custom fields such as Client, Price, Qty or ZIP, and description lines like <code>2 x Logo design @ 150</code>.</li>
+    <li>Type a US ZIP code to add the local sales tax. The total updates as you type.</li>
+    <li>Click <strong>Open the invoice generator</strong> to finish it on ReceiptEdit for free, with no sign-in.</li>
+    <li>Or connect a free ReceiptEdit account in the Power-Up settings. Then the PDF is made right here and attached to the card, and the total shows on the card.</li>
+  </ol>
+  <p>The <strong>Sales tax lookup</strong> button on the board shows the combined rate for any US ZIP code.</p>
+  <p class="hint">Set your business name, currency and layout once for the board in the Power-Up settings.</p>
+  <div class="row" style="max-width: 420px; margin-top: 16px">
+    <button type="button" id="done" class="primary">Got it</button>
+    <a class="hint" style="align-self: center" href="./support.html" target="_blank" rel="noopener">Help and examples</a>
+  </div>
+  <script type="module">
+    const t = window.TrelloPowerUp.iframe();
+    document.getElementById("done").addEventListener("click", () => t.closeModal());
+  </script>
+</body>
+</html>

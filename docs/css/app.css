@@ -1,0 +1,141 @@
+/* ReceiptEdit Power-Up styles. Colors use Atlassian design tokens (set by the Trello client
+   library for light and dark themes) with plain fallbacks for pages opened outside Trello. */
+:root {
+  --re-text: var(--ds-text, #172b4d);
+  --re-subtle: var(--ds-text-subtle, #44546f);
+  --re-faint: var(--ds-text-subtlest, #626f86);
+  --re-surface: var(--ds-surface, #ffffff);
+  --re-sunken: var(--ds-background-neutral, #f1f2f4);
+  --re-border: var(--ds-border, #dcdfe4);
+  --re-input: var(--ds-background-input, #ffffff);
+  --re-brand: var(--ds-background-brand-bold, #0c66e4);
+  --re-brand-hover: var(--ds-background-brand-bold-hovered, #0055cc);
+  --re-on-brand: var(--ds-text-inverse, #ffffff);
+  --re-link: var(--ds-link, #0c66e4);
+  --re-danger: var(--ds-text-danger, #ae2e24);
+  --re-danger-bg: var(--ds-background-danger, #ffeceb);
+  --re-ok: var(--ds-text-success, #216e4e);
+  --re-ok-bg: var(--ds-background-success, #dcfff1);
+  --re-info-bg: var(--ds-background-information, #e9f2ff);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--re-surface);
+  color: var(--re-text);
+  font: 14px/20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Ubuntu, "Helvetica Neue", sans-serif;
+}
+
+body.popup { padding: 4px 2px; }
+body.modal { padding: 12px 20px 16px; }
+
+h1 { font-size: 18px; line-height: 24px; margin: 0 0 8px; }
+h2 { font-size: 14px; line-height: 20px; margin: 16px 0 6px; color: var(--re-subtle); text-transform: none; }
+p { margin: 0 0 10px; }
+a { color: var(--re-link); }
+ol, ul { list-style: decimal; padding-left: 22px; margin: 0 0 10px; }
+ul { list-style: disc; }
+li { margin-bottom: 6px; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; color: var(--re-text); background: var(--re-sunken); border-radius: 3px; padding: 1px 4px; }
+pre { padding: 12px; white-space: pre-wrap; }
+small, .hint { color: var(--re-faint); font-size: 12px; line-height: 16px; }
+
+label { display: block; font-size: 12px; font-weight: 600; color: var(--re-subtle); margin: 0 0 4px; }
+
+input, select, textarea {
+  width: 100%;
+  min-height: 34px;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--re-border);
+  border-radius: 4px;
+  background: var(--re-input);
+  color: var(--re-text);
+  font: inherit;
+}
+textarea { min-height: 60px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--re-brand); outline-offset: -1px; }
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--re-sunken);
+  color: var(--re-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { filter: brightness(0.96); }
+button.primary { background: var(--re-brand); color: var(--re-on-brand); }
+button.primary:hover { background: var(--re-brand-hover); filter: none; }
+button.link { background: none; color: var(--re-link); padding: 0; min-height: 0; font-weight: 400; text-decoration: underline; }
+button:disabled { opacity: 0.55; cursor: default; }
+button.full { width: 100%; }
+
+.row { display: flex; gap: 10px; }
+.row > * { flex: 1; min-width: 0; }
+.field { margin-bottom: 10px; }
+
+.tabs { display: inline-flex; background: var(--re-sunken); border-radius: 6px; padding: 3px; margin-bottom: 10px; }
+.tabs button { background: none; min-height: 28px; padding: 3px 14px; }
+.tabs button[aria-pressed="true"] { background: var(--re-surface); box-shadow: 0 1px 2px rgba(9, 30, 66, 0.2); }
+
+table.lines { width: 100%; border-collapse: collapse; margin-bottom: 6px; border: 0; }
+table.lines th, table.lines td { border: 0; background: none; }
+table.lines input { margin: 0; }
+table.lines th { text-align: left; font-size: 12px; color: var(--re-faint); font-weight: 600; padding: 0 4px 4px; }
+table.lines td { padding: 3px 4px; vertical-align: middle; }
+table.lines td.num, table.lines th.num { text-align: right; }
+table.lines .qty { width: 70px; }
+table.lines .price { width: 110px; }
+table.lines .amount { width: 100px; white-space: nowrap; }
+table.lines .remove { width: 34px; }
+table.lines button.x { min-height: 30px; width: 30px; padding: 0; background: none; color: var(--re-faint); font-size: 18px; }
+
+.notice { padding: 8px 10px; border-radius: 4px; background: var(--re-info-bg); margin: 0 0 10px; font-size: 13px; }
+.notice.error { background: var(--re-danger-bg); color: var(--re-danger); }
+.notice.ok { background: var(--re-ok-bg); color: var(--re-ok); }
+.notice:empty { display: none; }
+
+.totals { background: var(--re-sunken); border-radius: 6px; padding: 10px 12px; }
+.totals div { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+.totals .grand { font-size: 16px; font-weight: 700; border-top: 1px solid var(--re-border); margin-top: 4px; padding-top: 6px; }
+.totals .status { font-size: 12px; color: var(--re-faint); display: block; text-align: right; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; }
+.side > * + * { margin-top: 12px; }
+.actions { display: flex; flex-direction: column; gap: 8px; }
+.source { font-size: 12px; color: var(--re-faint); margin-bottom: 10px; }
+.tax-result { font-size: 13px; margin-top: 6px; }
+.credit { font-size: 11px; color: var(--re-faint); margin-top: 12px; }
+.check { display: flex; align-items: center; gap: 6px; font-weight: 400; color: var(--re-text); font-size: 13px; }
+.check input { width: auto; min-height: 0; margin: 0; }
+.hidden { display: none !important; }
+
+@media (max-width: 680px) {
+  .layout { grid-template-columns: 1fr; }
+  table.lines .price { width: 90px; }
+  table.lines .qty { width: 56px; }
+  table.lines .amount { display: none; }
+}
+
+/* Pages outside Trello (landing, privacy, support, sign-in window) */
+body.page { background: #f7f8f9; min-height: 100vh; }
+.page main { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+.page header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.page header img { width: 40px; height: 40px; border-radius: 8px; }
+.page header strong { font-size: 18px; }
+.page h1 { font-size: 26px; line-height: 32px; margin-bottom: 12px; }
+.page h2 { font-size: 18px; color: var(--re-text); margin-top: 24px; }
+.page li { margin-bottom: 6px; }
+.page footer { margin-top: 32px; font-size: 13px; color: var(--re-faint); }
+.page .card { background: #fff; border: 1px solid var(--re-border); border-radius: 8px; padding: 20px; }
