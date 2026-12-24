@@ -8,7 +8,7 @@ A Trello Power-Up that turns a card into an invoice or a receipt.
 - With a free ReceiptEdit account (Connect in the Power-Up settings, OAuth with PKCE): makes the PDF through the API and attaches it to the card.
 - A card badge with the total, a **Sales tax lookup** board button, and board settings for business name, currency and layouts.
 
-Live site: https://receiptedit.github.io/receiptedit-trello/ (iframe connector: `connector.html`). Help: [support page](https://receiptedit.github.io/receiptedit-trello/support.html). Privacy: [privacy page](https://receiptedit.github.io/receiptedit-trello/privacy.html).
+Live site: https://receiptedit.com/apps/trello/ (iframe connector: `connector.html`), served with a Content-Security-Policy that allows framing only by trello.com. Help: [support page](https://receiptedit.com/apps/trello/support.html). Privacy: [privacy page](https://receiptedit.com/apps/trello/privacy.html). The GitHub Pages copy at https://receiptedit.github.io/receiptedit-trello/ mirrors the same files.
 
 ## How it is built
 
